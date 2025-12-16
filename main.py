@@ -45,3 +45,57 @@ def darken(color: str, percent: int) -> str:
 
 def lighten(color: str, percent: int) -> str:
     return adjust_color(color, percent, is_darken=False)
+
+
+def main():
+    print("Программа для осветления (lighten) и затемнения (darken) цветов.")
+    print("Введите команды в формате: <функция> <цвет> <процент>")
+    print("Пример: darken #000000 100")
+    print("Для выхода введите 'exit'.\n")
+
+    while True:
+        try:
+            user_input = input("Введите команду: ").strip()
+
+            if user_input.lower() == 'exit':
+                print("Выход из программы.")
+                break
+
+            parts = user_input.split()
+            if len(parts) != 3:
+                print("Ошибка: неверное количество аргументов. Нужно 3.")
+                continue
+
+            func_name, color_str, percent_str = parts
+            color_str = color_str.upper()  # Приводим к верхнему
+
+            try:
+                percent = int(percent_str)
+            except ValueError:
+                print("Ошибка: процент должен быть целым числом.")
+                continue
+
+            if func_name == 'lighten':
+                result = lighten(color_str, percent)
+                print(f"Осветлённый цвет: {result}")
+            elif func_name == 'darken':
+                result = darken(color_str, percent)
+                print(f"Затемнённый цвет: {result}")
+            else:
+                print("Ошибка: неизвестная функция. Используйте 'lighten' "
+                      "или 'darken'.")
+
+        except ValueError as e:
+            print(f"Ошибка: {e}")
+        except Exception as e:
+            print(f"Неожиданная ошибка: {e}")
+
+        print()
+
+
+if __name__ == "__main__":
+    main()
+
+
+
+    
